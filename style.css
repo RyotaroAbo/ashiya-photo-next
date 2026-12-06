@@ -1,0 +1,109 @@
+/* VOICE everyday, open and friendly; readable by members on phones and by the city
+   IDEA an open notebook of a project in progress: every decision carries its status stamp
+   PICTURE a progress track from 2026 to the 2029 show, with the current point marked
+   COLOUR white ground, ink #2a1d18, orange #ff8a3d and pink #ff6f9f at the same brightness
+   TYPE Zen Kaku Gothic New (titles) + Noto Sans JP (text)
+   LAYOUT phone first: one column of cards; on wide screens two columns and a top nav */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1412);--ink:light-dark(#2a1d18,#f6ece6);--sub:light-dark(#6d5a52,#c4b1a8);
+--line:light-dark(#efe3dc,#3a2c27);--card:light-dark(#fff8f3,#241b18);
+--or:#ff8a3d;--pk:#ff6f9f;--orS:light-dark(#fff0e4,#3a2414);--pkS:light-dark(#ffeaf1,#3a1a26);--on:#2a1d18}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;line-height:1.25;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:900 18px/1 "Zen Kaku Gothic New",sans-serif;text-decoration:none;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--or),var(--pk));display:inline-block}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:99px;color:var(--sub)}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav a:hover{color:var(--ink)}
+@media(min-width:760px){nav{width:auto;padding:0}}
+
+/* hero */
+.hero{background:linear-gradient(120deg,var(--or),var(--pk));color:var(--on)}
+.hero .wrap{padding-block:clamp(28px,5vw,56px)}
+.hero p.k{font-weight:700;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(30px,6vw,50px);font-weight:900;text-wrap:balance}
+.hero p.l{max-width:36em;margin:12px 0 0;font-size:17px}
+.page-h{padding-block:28px 8px}
+.page-h h1{font-size:clamp(28px,5vw,40px);font-weight:900}
+.page-h p{color:var(--sub);margin:8px 0 0}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:22px}
+.fig{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 14px}
+.fig b{display:block;font:900 clamp(24px,5vw,32px)/1.1 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.fig span{font-size:13px;font-weight:700}
+
+/* progress track */
+.track{margin-top:24px;background:rgba(255,255,255,.55);border-radius:14px;padding:16px 16px 12px}
+.track h2{font-size:15px;margin-bottom:12px}
+.bar{position:relative;height:10px;border-radius:99px;background:rgba(42,29,24,.15)}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--on)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px;font-size:12.5px;line-height:1.4}
+.steps div b{display:block;font-size:13px}
+.steps .now b::after{content:" ← いまここ";font-weight:900}
+@media(max-width:560px){.steps{grid-template-columns:1fr 1fr}.steps div:last-child{grid-column:1/-1}}
+
+section{padding-block:clamp(24px,4vw,44px)}
+section>.wrap>h2{font-size:clamp(22px,4vw,28px);font-weight:900;margin-bottom:6px}
+.sec-lead{color:var(--sub);margin:0 0 16px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:760px){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{font-size:18px;font-weight:900;margin:6px 0 4px}
+.card p{margin:4px 0}
+.card ul{margin:6px 0 0;padding-left:1.2em}
+.st{display:inline-block;font-size:12.5px;font-weight:900;padding:2px 10px;border-radius:99px;color:var(--on)}
+.st.done{background:var(--or)}.st.tmp{background:var(--pk)}.st.talk{background:transparent;color:var(--ink);border:1.5px dashed var(--sub)}
+.meta{font-size:13.5px;color:var(--sub)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;font-weight:900;text-decoration:none;background:var(--ink);color:var(--bg);border:0;font-size:16px}
+.btn.sub{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn[aria-disabled]{opacity:.45;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* meeting list */
+.mt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--line)}
+.mt .no{font:900 34px/1 "Zen Kaku Gothic New",sans-serif;color:var(--or);min-width:1.4em}
+.mt.next .no{color:var(--pk)}
+.mt h3{font-size:19px;font-weight:900}
+.mt p{margin:4px 0}
+.dl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;font-size:14.5px;padding:8px 14px;border-radius:10px;background:var(--orS);text-decoration:none}
+.dl::before{content:"↓";font-weight:900}
+
+/* opinions */
+.op{border-left:5px solid var(--pk)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
+.flow span{padding:3px 10px;border-radius:99px;background:var(--line);color:var(--sub);font-weight:700}
+.flow span.on{background:var(--pk);color:var(--on)}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:900;font-size:17px;list-style:none;display:flex;gap:10px}
+summary::before{content:"Q";color:var(--or);font-family:"Zen Kaku Gothic New",sans-serif}
+details p{margin:8px 0 0 1.6em}
+
+.band-or{background:var(--orS)}.band-pk{background:var(--pkS)}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--sub);font-size:14px}
+footer p{margin:4px 0}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:900;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;white-space:normal}}
+@media(max-width:560px){.figs{grid-template-columns:1fr 1fr}.figs .fig:last-child{grid-column:1/-1}}
+@media(max-width:560px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}nav a{padding:8px 2px;font-size:13px;text-align:center;white-space:nowrap}}
